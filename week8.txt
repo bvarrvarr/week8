@@ -1,0 +1,72 @@
+week8
+---
+
+##**1. Docker Commands (Build, Tag, Push)**
+
+```powershell
+# Build Docker image
+docker build -t mypythonflaskapp:latest .
+
+# Tag image for Docker Hub
+docker tag mypythonflaskapp:latest bvarshii/week8:latest
+
+# Log in to Docker Hub
+docker login
+
+# Push image to Docker Hub
+docker push bvarshii/week8:latest
+```
+
+✅ *After this, your image is available on Docker Hub as*
+**`docker.io/bvarshii/week8:latest`**
+
+---
+
+## ☸️ **2. Kubernetes Commands (Deploy, Expose, Check)**
+
+```powershell
+# Verify cluster is up
+kubectl cluster-info
+
+# Check running nodes
+kubectl get nodes
+
+# Create deployment using your pushed Docker image
+kubectl create deployment myapplication --image=bvarshii/week8:latest
+
+# Expose the deployment so you can access it via browser
+kubectl expose deployment myapplication --type=NodePort --port=5000
+
+# Verify pods (containers) are running
+kubectl get pods
+
+# Verify services (for NodePort info)
+kubectl get svc
+```
+
+---
+
+## 🌐 **3. Access the App**
+
+After `kubectl get svc`, you’ll see something like:
+
+```
+NAME             TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+myapplication    NodePort   10.108.88.228   <none>        5000:30452/TCP   1m
+```
+
+Then open in your browser:
+👉 **[http://localhost:30452](http://localhost:30452)**
+
+---
+
+## 🧹 **4. (Optional Cleanup)**
+
+```powershell
+kubectl delete service myapplication
+kubectl delete deployment myapplication
+```
+
+---
+
+
